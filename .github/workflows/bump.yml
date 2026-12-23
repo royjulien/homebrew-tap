@@ -1,0 +1,28 @@
+# Points the cask at Shannon's latest release.
+name: Follow the latest release
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/royjulien/shannon-atlast/releases/latest > release.json
+          version=$(jq -r '.tag_name | ltrimstr("v")' release.json)
+          sha=$(jq -r --arg n "Shannon-$version.dmg" '.assets[] | select(.name == $n) | .digest | ltrimstr("sha256:")' release.json)
+          rm release.json
+          [[ $version =~ ^[0-9]+(\.[0-9]+)+$ && $sha =~ ^[0-9a-f]{64}$ ]] || { echo "No finished release to point at"; exit 0; }
+          sed -i -E "s/^  version \".*\"/  version \"$version\"/; s/^  sha256 \".*\"/  sha256 \"$sha\"/" Casks/shannon-atlast.rb
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Shannon Atlast $version"
+          git push
