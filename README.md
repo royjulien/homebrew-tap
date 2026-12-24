@@ -1,7 +1,8 @@
 # Homebrew tap for Shannon Atlast
 
-[Shannon Atlast](https://github.com/royjulien/shannon-atlast) is a free, open-source Mac browser with Claude, ChatGPT, Grok
-and Gemini beside the page. Each project keeps its own browser profile.
+[Shannon Atlast](https://github.com/royjulien/shannon-atlast) puts every AI and every Chrome profile in one window: your AI
+CLIs and your browser, fused into one Mac app. Claude Code, Codex, Grok and Gemini run side by side, and each project keeps
+its own browser profile. Free and open source.
 
 ```sh
 brew install --cask royjulien/tap/shannon-atlast

@@ -4,7 +4,7 @@ cask "shannon-atlast" do
 
   url "https://github.com/royjulien/shannon-atlast/releases/download/v#{version}/Shannon-#{version}.dmg"
   name "Shannon Atlast"
-  desc "Web browser with Claude, ChatGPT, Grok and Gemini beside the page"
+  desc "AI coding CLIs and a web browser with separate profiles, in one window"
   homepage "https://royjulien.github.io/shannon-atlast/"
 
   livecheck do
