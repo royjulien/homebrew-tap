@@ -1,6 +1,6 @@
 cask "shannon-atlast" do
-  version "0.2.31"
-  sha256 "318acc4d474d88a49e058e1cd25b56b9f06e6b65d35c181fc8c0c8d74f187d37"
+  version "0.2.32"
+  sha256 "0ffb7349b4085c4a623333372db3aeb4a6da85da7b73f3cb5f00da81f0470773"
 
   url "https://github.com/royjulien/shannon-atlast/releases/download/v#{version}/Shannon-#{version}.dmg"
   name "Shannon Atlast"
